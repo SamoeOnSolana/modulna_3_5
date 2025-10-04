@@ -1,0 +1,44 @@
+@page "{id:int}"
+@model App1.Pages.Students.DeleteModel
+@{
+    ViewData["Title"] = "Delete Student";
+}
+
+<div class="container mx-auto p-6 max-w-2xl">
+    <h1 class="text-3xl font-bold text-red-600 mb-6">Видалити студента</h1>
+    
+    <div class="bg-white p-6 rounded-lg shadow">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">Ви впевнені, що хочете видалити цього студента?</h3>
+        
+        <dl class="grid grid-cols-1 gap-4">
+            <div>
+                <dt class="font-medium text-gray-500">ID:</dt>
+                <dd class="text-gray-900">@Model.Student.Id</dd>
+            </div>
+            <div>
+                <dt class="font-medium text-gray-500">Ім'я:</dt>
+                <dd class="text-gray-900">@Model.Student.FirstName</dd>
+            </div>
+            <div>
+                <dt class="font-medium text-gray-500">Прізвище:</dt>
+                <dd class="text-gray-900">@Model.Student.LastName</dd>
+            </div>
+            <div>
+                <dt class="font-medium text-gray-500">Вік:</dt>
+                <dd class="text-gray-900">@Model.Student.Age</dd>
+            </div>
+        </dl>
+
+        <form method="post" class="mt-6">
+            <input type="hidden" asp-for="Student.Id" />
+            <div class="flex gap-4">
+                <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
+                    Видалити
+                </button>
+                <a href="/Students" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">
+                    Скасувати
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,43 @@
+@page
+@model App1.Pages.Products.IndexModel
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="container mx-auto p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold text-gray-800">Товари</h1>
+        <a href="/Products/Create" class="bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600">
+            Додати товар
+        </a>
+    </div>
+
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Назва</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ціна</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Кількість</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Дії</th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+                @foreach (var product in Model.Products)
+                {
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@product.Id</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@product.Name</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@product.Price.ToString("C")</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@product.Quantity</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <a href="/Products/Edit/@product.Id" class="text-blue-600 hover:text-blue-900 mr-3">Редагувати</a>
+                            <a href="/Products/Delete/@product.Id" class="text-red-600 hover:text-red-900">Видалити</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

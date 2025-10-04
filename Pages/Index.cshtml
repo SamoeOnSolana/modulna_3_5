@@ -1,0 +1,32 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center py-16">
+    <h1 class="text-4xl font-bold text-gray-800 mb-8">Ласкаво просим</h1>
+
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <a href="/Books" class="bg-blue-500 text-white p-6 rounded-lg hover:bg-blue-600 transition duration-300">
+            <h3 class="text-xl font-bold mb-2">📚 Управління книгами</h3>
+            <p class="text-sm">CRUD операції для бібліотеки книг</p>
+        </a>
+        
+        <a href="/Students" class="bg-green-500 text-white p-6 rounded-lg hover:bg-green-600 transition duration-300">
+            <h3 class="text-xl font-bold mb-2">👨‍🎓 Список студентів</h3>
+            <p class="text-sm">Ведення списку студентів з CRUD</p>
+        </a>
+        
+        <a href="/Products" class="bg-purple-500 text-white p-6 rounded-lg hover:bg-purple-600 transition duration-300">
+            <h3 class="text-xl font-bold mb-2">🛍️ Управління товарами</h3>
+            <p class="text-sm">Система обліку товарів</p>
+        </a>
+        
+        <a href="/Theory" class="bg-orange-500 text-white p-6 rounded-lg hover:bg-orange-600 transition duration-300">
+            <h3 class="text-xl font-bold mb-2">📖 Теоретичні питання</h3>
+            <p class="text-sm">Відповіді на питання про EF Core</p>
+        </a>
+    </div>
+</div>
